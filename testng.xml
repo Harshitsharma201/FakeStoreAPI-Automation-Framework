@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="FakeStore API Test Suite" parallel="classes" thread-count="2" verbose="1">
+
+    <test name="E2E REST Assured Tests">
+        <classes>
+            <class name="com.api.tests.LoginTest" />
+            <class name="com.api.tests.ProductTest" />
+        </classes>
+    </test>
+
+</suite>
