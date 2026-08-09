@@ -1,6 +1,6 @@
 package com.api.util;
 
-import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.IOException;
 import java.util.Properties;
 
@@ -9,39 +9,39 @@ public class ConfigUtil {
     private static Properties prop = new Properties();
 
     static {
-        try {
-            // Updated path to point to src/test/resources/config.properties
-            String path = System.getProperty("user.dir") + "/src/main/resources/config.properties";
-            FileInputStream fis = new FileInputStream(path);
-            prop.load(fis);
-            fis.close();
+        // ClassLoader automatically finds config.properties inside src/main/resources or src/test/resources
+        try (InputStream fis = ConfigUtil.class.getClassLoader().getResourceAsStream("config.properties")) {
+            if (fis != null) {
+                prop.load(fis);
+            } else {
+                throw new RuntimeException("Could not find config.properties file in src/main/resources or src/test/resources.");
+            }
         } catch (IOException e) {
-            throw new RuntimeException("Could not load config.properties file at the specified path.", e);
+            throw new RuntimeException("Could not load config.properties file.", e);
         }
     }
 
-    // Generic getter for any key (e.g., ConfigUtil.getProperty("env"))
-    public static String getProperty(String key) {
-        // Allows passing system properties via CLI (e.g., -Denv=stage) to override properties file
+    // Custom helper method renamed to 'readConfig' to avoid confusion with System.getProperty
+    public static String readConfig(String key) {
+        // System.getProperty checks CLI flags (-Dkey=value) first.
+        // If no CLI flag is passed, it falls back to prop.getProperty(key) from config.properties.
         return System.getProperty(key, prop.getProperty(key));
     }
 
     // Dynamic Base URL getter based on the active environment
     public static String getBaseUrl() {
-        String env = getProperty("env"); // Reads "env" (e.g., "qa", "stage")
-        if (env != null) {
-            return getProperty(env + ".baseUrl"); // Fetches "qa.baseUrl" or "stage.baseUrl"
+        String env = readConfig("env"); // Reads "env" (e.g., "qa", "stage")
+        if (env != null && !env.isEmpty()) {
+            return readConfig(env.toLowerCase() + ".baseUrl"); // Fetches "qa.baseUrl" or "stage.baseUrl"
         }
-        return getProperty("baseUrl"); // Fallback to "baseUrl"
+        return readConfig("baseUrl"); // Fallback to default "baseUrl"
     }
     
- // Inside ConfigUtil.java
-
     public static String getDefaultUsername() {
-        return getProperty("defaultUsername"); // Matches key in config.properties
+        return readConfig("defaultUsername"); // Matches key in config.properties or -DdefaultUsername flag
     }
 
     public static String getDefaultPassword() {
-        return getProperty("defaultPassword"); // Matches key in config.properties
+        return readConfig("defaultPassword"); // Matches key in config.properties or -DdefaultPassword flag
     }
 }
