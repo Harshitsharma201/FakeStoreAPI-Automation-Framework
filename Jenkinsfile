@@ -44,4 +44,3 @@ pipeline {
             echo 'API Automation Suite Failed! Check console output for details.'
         }
     }
-}
