@@ -9,39 +9,48 @@ public class ConfigUtil {
     private static Properties prop = new Properties();
 
     static {
-        // ClassLoader automatically finds config.properties inside src/main/resources or src/test/resources
         try (InputStream fis = ConfigUtil.class.getClassLoader().getResourceAsStream("config.properties")) {
             if (fis != null) {
                 prop.load(fis);
             } else {
-                throw new RuntimeException("Could not find config.properties file in src/main/resources or src/test/resources.");
+                System.err.println("WARNING: config.properties file not found on classpath!");
             }
         } catch (IOException e) {
-            throw new RuntimeException("Could not load config.properties file.", e);
+            System.err.println("WARNING: Failed to load config.properties");
         }
     }
 
-    // Custom helper method renamed to 'readConfig' to avoid confusion with System.getProperty
     public static String readConfig(String key) {
-        // System.getProperty checks CLI flags (-Dkey=value) first.
-        // If no CLI flag is passed, it falls back to prop.getProperty(key) from config.properties.
         return System.getProperty(key, prop.getProperty(key));
     }
 
-    // Dynamic Base URL getter based on the active environment
     public static String getBaseUrl() {
-        String env = readConfig("env"); // Reads "env" (e.g., "qa", "stage")
-        if (env != null && !env.isEmpty()) {
-            return readConfig(env.toLowerCase() + ".baseUrl"); // Fetches "qa.baseUrl" or "stage.baseUrl"
+        String baseUrl = null;
+        String env = readConfig("env");
+
+        if (env != null && !env.trim().isEmpty()) {
+            baseUrl = readConfig(env.toLowerCase().trim() + ".baseUrl");
         }
-        return readConfig("baseUrl"); // Fallback to default "baseUrl"
+
+        if (baseUrl == null || baseUrl.trim().isEmpty()) {
+            baseUrl = readConfig("baseUrl");
+        }
+
+        // ABSOLUTE SAFETY NET: Never return null to RestAssured
+        if (baseUrl == null || baseUrl.trim().isEmpty()) {
+            baseUrl = "https://fakestoreapi.com";
+        }
+
+        return baseUrl;
     }
-    
+
     public static String getDefaultUsername() {
-        return readConfig("defaultUsername"); // Matches key in config.properties or -DdefaultUsername flag
+        String username = readConfig("defaultUsername");
+        return (username != null && !username.trim().isEmpty()) ? username : "mor_2314";
     }
 
     public static String getDefaultPassword() {
-        return readConfig("defaultPassword"); // Matches key in config.properties or -DdefaultPassword flag
+        String password = readConfig("defaultPassword");
+        return (password != null && !password.trim().isEmpty()) ? password : "83r5^_";
     }
 }
