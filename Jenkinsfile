@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     tools {
-        // These names must match what you name them in Jenkins -> Tools
         maven 'maven-3.9.9'
         jdk 'JDK-17'
     }
@@ -18,16 +17,16 @@ pipeline {
         stage('Compile & Build') {
             steps {
                 echo 'Compiling Java classes...'
-                // Use bat 'mvn clean compile' if your Jenkins node is running on Windows
-                sh 'mvn clean compile'
+                // Changed 'sh' to 'bat' for Windows environment
+                bat 'mvn clean compile'
             }
         }
 
         stage('Run API & Security Tests') {
             steps {
                 echo 'Executing TestNG Test Suite...'
-                // Use bat 'mvn test' if your Jenkins node is running on Windows
-                sh 'mvn test'
+                // Changed 'sh' to 'bat' for Windows environment
+                bat 'mvn test'
             }
         }
     }
@@ -35,7 +34,8 @@ pipeline {
     post {
         always {
             echo 'Archiving TestNG Surefire Reports...'
-            junit '**/target/surefire-reports/*.xml'
+            // allowEmptyResults prevents pipeline failure if test execution is aborted early
+            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
         }
         success {
             echo 'API Automation Suite Executed Successfully!'
