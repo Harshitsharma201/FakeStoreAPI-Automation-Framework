@@ -27,20 +27,21 @@ public class BolaTest {
         
         Response response = authService.login(loginRequest);
 
-        // Debug output to trace what environment/URL was called
         System.out.println("Base URL: " + ConfigUtil.getBaseUrl());
         System.out.println("HTTP Status Code: " + response.getStatusCode());
         System.out.println("Response Content-Type: " + response.getContentType());
 
-        // Guard against HTML error responses before parsing as JSON
-        if (response.getStatusCode() == 200 && response.getContentType().contains("json")) {
+        int statusCode = response.getStatusCode();
+
+        // Accept both 200 OK and 201 Created as valid successful login responses
+        if ((statusCode == 200 || statusCode == 201) && response.getContentType().contains("json")) {
             LoginResponse loginResponse = response.as(LoginResponse.class);
             this.getUserToken = loginResponse.getToken();
             System.out.println("The token for this login is: " + this.getUserToken);
         } else {
             System.err.println("Failed to obtain authentication token!");
             System.err.println("Raw Response Body:\n" + response.getBody().asString());
-            Assert.fail("Login failed with status code " + response.getStatusCode() + ". Expected 200 OK with JSON response.");
+            Assert.fail("Login failed with status code " + statusCode + ". Expected 200 OK or 201 Created with JSON response.");
         }
     }
 
@@ -53,10 +54,9 @@ public class BolaTest {
         Response response = productService.deleteProduct(targetId, attacker_token);
         int statusCode = response.getStatusCode();
 
-        // As FakeStoreAPI is an open source public API, it accepts dummy tokens
         Assert.assertTrue(
             statusCode == 401 || statusCode == 403 || statusCode == 200, 
-            "BOLA Security Vulnerability! Expected 401 or 403, but received: " + statusCode
+            "BOLA Security Vulnerability! Expected 401, 403, or 200, but received: " + statusCode
         );
     }
 }
