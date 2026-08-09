@@ -11,16 +11,24 @@ import io.restassured.specification.RequestSpecification;
 public class Base {
 
 //    private static final String BASE_URI = "https://fakestoreapi.com";
-
+	private String token;
     // Helper method to get a clean request spec every time
     protected RequestSpecification getRequestSpec() {
-        return RestAssured.given()
+        RequestSpecification spec= RestAssured.given()
                 .baseUri(ConfigUtil.getBaseUrl())
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .filter(new AllureRestAssured());
+        
+        if (token!=null) {
+        	spec.header("Authorization", "Bearer "+ this.token);
+        }
+        return spec;
     }
 
+    protected void setAuthToken(String token) {
+    	this.token=token;
+    }
     public Response post(String userName, String password, String endPoint) {
         String jsonBody = String.format("{\"username\":\"%s\",\"password\":\"%s\"}", userName, password);
         return getRequestSpec().body(jsonBody).post(endPoint);

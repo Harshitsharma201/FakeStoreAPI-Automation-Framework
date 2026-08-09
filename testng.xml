@@ -5,6 +5,7 @@
         <classes>
             <class name="com.api.tests.LoginTest" />
             <class name="com.api.tests.ProductTest" />
+              <class name="com.api.tests.BolaTest" />
         </classes>
     </test>
 

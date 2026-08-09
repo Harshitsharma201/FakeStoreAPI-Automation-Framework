@@ -2,16 +2,20 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-08-02T19:35:56 IST" name="Default suite" finished-at="2026-08-02T19:36:02 IST" duration-ms="6275">
+  <suite started-at="2026-08-09T05:48:48 IST" name="Default suite" finished-at="2026-08-09T05:48:55 IST" duration-ms="6543">
     <groups>
     </groups>
-    <test started-at="2026-08-02T19:35:56 IST" name="Default test" finished-at="2026-08-02T19:36:02 IST" duration-ms="6275">
-      <class name="com.api.tests.LoginTest2">
-        <test-method signature="loginTest()[pri:0, instance:com.api.tests.LoginTest2@7bef452c]" started-at="2026-08-02T19:35:56 IST" name="loginTest" finished-at="2026-08-02T19:36:02 IST" duration-ms="6066" status="PASS">
+    <test started-at="2026-08-09T05:48:48 IST" name="Default test" finished-at="2026-08-09T05:48:55 IST" duration-ms="6543">
+      <class name="com.api.tests.BolaTest">
+        <test-method is-config="true" signature="getUserToken()[pri:0, instance:com.api.tests.BolaTest@2227a6c1]" started-at="2026-08-09T05:48:48 IST" name="getUserToken" finished-at="2026-08-09T05:48:53 IST" duration-ms="5061" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- loginTest -->
-      </class> <!-- com.api.tests.LoginTest2 -->
+        </test-method> <!-- getUserToken -->
+        <test-method signature="BolaAuthenticationTest()[pri:0, instance:com.api.tests.BolaTest@2227a6c1]" started-at="2026-08-09T05:48:53 IST" name="BolaAuthenticationTest" finished-at="2026-08-09T05:48:55 IST" duration-ms="1305" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- BolaAuthenticationTest -->
+      </class> <!-- com.api.tests.BolaTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

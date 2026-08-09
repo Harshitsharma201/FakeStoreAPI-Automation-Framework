@@ -3,11 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.api.tests.LoginTest2">
+      <class name="com.api.tests.BolaTest">
         <methods>
-          <include name="loginTest"/>
+          <include name="getUserToken"/>
+          <include name="BolaAuthenticationTest"/>
         </methods>
-      </class> <!-- com.api.tests.LoginTest2 -->
+      </class> <!-- com.api.tests.BolaTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
