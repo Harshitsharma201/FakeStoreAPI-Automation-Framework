@@ -40,7 +40,7 @@ pipeline {
             steps {
                 echo "Executing TestNG Test Suite on environment: ${params.ENVIRONMENT}..."
                 // 3. Passes -Denv choice and overrides defaultUsername/defaultPassword with Jenkins secrets
-                bat "mvn test -Denv=${params.ENVIRONMENT} -DdefaultUsername=%APP_USER% -DdefaultPassword=%APP_PASS%"
+                bat 'mvn test -Denv=${params.ENVIRONMENT} -DdefaultUsername=%APP_USER% "-DdefaultPassword=%APP_PASS%"'
             }
         }
     }
